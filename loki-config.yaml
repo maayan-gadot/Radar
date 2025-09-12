@@ -1,0 +1,46 @@
+# loki-config.yaml  (Loki 3.x, single-binary, filesystem storage)
+auth_enabled: false
+
+server:
+  http_listen_port: 3100
+
+common:
+  # Where Loki keeps its own local working files (WAL, indexes before shipping, etc.)
+  path_prefix: 'C:/Users/maaya/ERO/radar_proj/loki'
+  ring:
+    instance_addr: 127.0.0.1
+    kvstore:
+      store: inmemory
+  replication_factor: 1
+
+# TSDB (recommended) on local filesystem. v13 is required for OTLP/structured metadata.
+schema_config:
+  configs:
+    - from: 2024-01-01
+      store: tsdb
+      object_store: filesystem
+      schema: v13
+      index:
+        prefix: index_
+        period: 24h
+
+storage_config:
+  # Local folders for TSDB shipper’s active index and cache
+  tsdb_shipper:
+    active_index_directory: 'C:/Users/maaya/ERO/radar_proj/loki/index'
+    cache_location: 'C:/Users/maaya/ERO/radar_proj/loki/index_cache'
+  filesystem:
+    directory: 'C:/Users/maaya/ERO/radar_proj/loki/chunks'
+
+# Query settings. 'query_ingesters_within' only affects very recent data that
+# hasn't been flushed to storage yet; it doesn't matter for July 2025 queries.
+querier:
+  query_ingesters_within: 12h
+
+# Limits: enable structured metadata (needed for OTLP), allow backfills,
+# and allow querying far back.
+limits_config:
+  allow_structured_metadata: true        # OTLP requires this (Loki 3 defaults to true)
+  reject_old_samples: true               # accept old logs, up to the window below
+  reject_old_samples_max_age: 3000h      # 90 days; increase if you backfill older data
+  max_query_lookback: 8760h              # 1 year of query lookback; tune as you like
