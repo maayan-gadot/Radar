@@ -1,0 +1,10 @@
+pandas
+numpy
+matplotlib
+scikit-learn
+mplcursors
+opentelemetry-api
+opentelemetry-sdk
+influxdb-client
+opentelemetry-exporter-otlp
+python-logging-loki

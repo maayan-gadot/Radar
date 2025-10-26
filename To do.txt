@@ -1,0 +1,39 @@
+To do
+
+
+logs: The first track in a cluster is not identified. Need to add the first to track of the cluster as detected
+
+
+Filter the logs by track_id, cluster (target), log_type, 
+
+write a maping function from track_id to sa_id. we'll get a log with the map conversion, and map them. It seems I wrote such code, to see where it is and test it "in side" (by zohar)
+
+
+logs format:
+	The cluster name should be the track id of the first track. 
+	"Track NNN detected, suspected as break from track NNN-1 (Target NNN)
+	change label as cluster X to the suspected as break from track y (the cluster number should be the first track in the cluster. use the word "suspected as break from track x-1 (target Y)"
+
+
+classify data points:
+    delete - column data.trk_del_type with value 4. 
+             the log should be one line that indicate deleted (no end)
+
+    short tracks - tracks with less then 10 data points (as a parameter)
+    breaks
+    splits
+
+
+opentelemetry - loki:
+    The ingestion takes long time for logs in the past. why?
+	
+tracks statistics:
+    box plots
+    id tracks vs time
+        
+quadrents spatial analysis:
+    split the space to quibics and compute distribution of splits,breaks and noise          
+
+config.properties:
+	set all parameters
+
